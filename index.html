@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player - Isra Walfitrah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #ff6600 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 102, 0, 0.3);
+            border: 1px solid #ff6600;
+        }
+
+        .header {
+            padding: 25px;
+            text-align: center;
+            background: rgba(255, 102, 0, 0.1);
+            border-bottom: 1px solid #ff6600;
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+            color: #ff6600;
+        }
+
+        .header p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .album-art {
+            width: 250px;
+            height: 250px;
+            margin: 30px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 2px solid #ff6600;
+        }
+
+        .album-art img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .song-info {
+            text-align: center;
+            padding: 0 25px;
+        }
+
+        .song-info h2 {
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .song-info p {
+            color: #ff6600;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .progress-area {
+            padding: 0 25px;
+            margin-bottom: 25px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .progress {
+            height: 100%;
+            width: 0%;
+            background: #ff6600;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            height: 12px;
+            width: 12px;
+            border-radius: 50%;
+            background: #ff6600;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 25px 30px;
+            gap: 25px;
+        }
+
+        .controls i {
+            font-size: 24px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .controls i:hover {
+            color: #ff6600;
+        }
+
+        .controls .play-pause {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ff6600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 15px rgba(255, 102, 0, 0.5);
+        }
+
+        .controls .play-pause i {
+            font-size: 26px;
+            color: #000;
+        }
+
+        .volume-control {
+            padding: 0 25px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            flex: 1;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .volume-progress {
+            height: 100%;
+            width: 80%;
+            background: #ff6600;
+            border-radius: 10px;
+        }
+
+        .footer {
+            padding: 15px 25px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid #333;
+            font-size: 14px;
+            color: #777;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .album-art {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Isra Walfitrah</h1>
+            <p>TE Software Engineering</p>
+        </div>
+        
+        <div class="album-art">
+            <img src="nuts thumbnail.jpg" alt="Nuts - Lil Peep">
+        </div>
+        
+        <div class="song-info">
+            <h2>Nuts</h2>
+            <p>Lil Peep</p>
+        </div>
+        
+        <!-- Audio Player -->
+        <audio id="audioPlayer" controls style="display: none;">
+            <source src="/Lil Peep - nuts.mp3" type="audio/mpeg">
+            Browser Anda tidak mendukung elemen audio.
+        </audio>
+        
+        <div class="progress-area">
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+            <div class="timer">
+                <span class="current">0:00</span>
+                <span class="duration">3:20</span>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <i class="fas fa-backward-step"></i>
+            <div class="play-pause">
+                <i class="fas fa-play"></i>
+            </div>
+            <i class="fas fa-forward-step"></i>
+        </div>
+        
+        <div class="volume-control">
+            <i class="fas fa-volume-up"></i>
+            <div class="volume-slider">
+                <div class="volume-progress"></div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Music Player &copy; 2025</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const playPauseBtn = document.querySelector('.play-pause');
+            const playPauseIcon = playPauseBtn.querySelector('i');
+            const progressBar = document.querySelector('.progress');
+            const currentTimeEl = document.querySelector('.current');
+            const durationEl = document.querySelector('.duration');
+            const progressArea = document.querySelector('.progress-bar');
+            const volumeSlider = document.querySelector('.volume-slider');
+            const volumeProgress = document.querySelector('.volume-progress');
+            
+            let isPlaying = false;
+            
+            // Format waktu dari detik ke menit:detik
+            function formatTime(seconds) {
+                let min = Math.floor(seconds / 60);
+                let sec = Math.floor(seconds % 60);
+                return `${min}:${sec < 10 ? '0' : ''}${sec}`;
+            }
+            
+            // Update waktu dan progress bar
+            function updateProgress() {
+                if (isPlaying) {
+                    const currentTime = audioPlayer.currentTime;
+                    const duration = audioPlayer.duration;
+                    
+                    if (!isNaN(duration)) {
+                        const progressPercent = (currentTime / duration) * 100;
+                        progressBar.style.width = `${progressPercent}%`;
+                        currentTimeEl.textContent = formatTime(currentTime);
+                        durationEl.textContent = formatTime(duration);
+                    }
+                }
+            }
+            
+            // Play/Pause functionality
+            playPauseBtn.addEventListener('click', function() {
+                if (isPlaying) {
+                    audioPlayer.pause();
+                    playPauseIcon.classList.remove('fa-pause');
+                    playPauseIcon.classList.add('fa-play');
+                } else {
+                    audioPlayer.play();
+                    playPauseIcon.classList.remove('fa-play');
+                    playPauseIcon.classList.add('fa-pause');
+                }
+                isPlaying = !isPlaying;
+            });
+            
+            // Progress bar click functionality
+            progressArea.addEventListener('click', function(e) {
+                if (audioPlayer.duration) {
+                    const progressWidth = this.clientWidth;
+                    const clickedOffsetX = e.offsetX;
+                    const progressPercent = (clickedOffsetX / progressWidth) * 100;
+                    
+                    progressBar.style.width = `${progressPercent}%`;
+                    audioPlayer.currentTime = (progressPercent / 100) * audioPlayer.duration;
+                    currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+                }
+            });
+            
+            // Volume control functionality
+            volumeSlider.addEventListener('click', function(e) {
+                const volumeWidth = this.clientWidth;
+                const clickedOffsetX = e.offsetX;
+                const volumePercent = (clickedOffsetX / volumeWidth);
+                
+                volumeProgress.style.width = `${volumePercent * 100}%`;
+                audioPlayer.volume = volumePercent;
+            });
+            
+            // Update progress setiap detik
+            setInterval(updateProgress, 1000);
+            
+            // Update UI ketika audio berakhir
+            audioPlayer.addEventListener('ended', function() {
+                isPlaying = false;
+                playPauseIcon.classList.remove('fa-pause');
+                playPauseIcon.classList.add('fa-play');
+                progressBar.style.width = '0%';
+                currentTimeEl.textContent = '0:00';
+            });
+        });
+    </script>
+</body>
+</html>
